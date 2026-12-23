@@ -1,0 +1,59 @@
+<resources>
+    <string name="app_name">Saathi AI</string>
+    <string name="tagline">Aapka Smart Mobile Assistant</string>
+    <string name="nav_assistant">Saathi</string>
+    <string name="nav_tools">Tools</string>
+    <string name="nav_history">History</string>
+
+    <string name="composer_placeholder">Kuch bhi bolein ya likhein…</string>
+    <string name="listening_label">Sun raha hoon…</string>
+    <string name="thinking_label">Saathi soch raha hai…</string>
+    <string name="attach_photo_cd">Attach photo</string>
+    <string name="voice_input_cd">Voice command</string>
+    <string name="stop_voice_cd">Stop listening</string>
+    <string name="send_command_cd">Send command</string>
+    <string name="remove_image_cd">Remove attached photo</string>
+    <string name="toggle_tts_on_cd">Voice reply enabled</string>
+    <string name="toggle_tts_off_cd">Voice reply muted</string>
+    <string name="clear_chat_cd">Clear conversation</string>
+    <string name="mic_permission_denied">Voice commands ke liye microphone permission zaroori hai. Aap type karke bhi commands de sakte hain.</string>
+    <string name="speech_unavailable">Is device par voice recognition available nahi hai.</string>
+
+    <string name="welcome_title">Namaste! Main hoon Saathi</string>
+    <string name="welcome_subtitle">Bolo ya likho — alarm, torch, volume, calls, WhatsApp, apps, settings, maps ya koi bhi sawal.</string>
+
+    <string name="device_status_title">Live Device Status</string>
+    <string name="quick_actions_title">Quick Mobile Controls</string>
+    <string name="shortcuts_title">Custom Shortcuts</string>
+    <string name="add_shortcut">Add Shortcut</string>
+    <string name="shortcut_empty">Apne roz ke kaamon ke liye 1-tap shortcuts banayein, jaise \"Office Mode\" ya \"Night Routine\".</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete">Delete</string>
+    <string name="clear">Clear</string>
+    <string name="run_again">Run Again</string>
+    <string name="history_title">Command History</string>
+    <string name="history_search_placeholder">Search tasks or commands…</string>
+    <string name="history_empty_title">Abhi tak koi kaam nahi hua</string>
+    <string name="history_empty_subtitle">Jab aap Saathi ko alarm, torch, call, ya koi bhi task bolenge, yahan uska record milega.</string>
+    <string name="clear_history_title">History Clear Karein?</string>
+    <string name="clear_history_message">Saari saved command history delete ho jayegi.</string>
+    <string name="clear_chat_title">Chat Clear Karein?</string>
+    <string name="clear_chat_message">Current conversation reset ho jayegi.</string>
+    <string name="confirm_clear">Clear All</string>
+
+    <string name="action_status_executed">DONE</string>
+    <string name="action_status_opened">OPENED</string>
+    <string name="action_status_ready">TAP TO RUN</string>
+    <string name="action_status_failed">FAILED</string>
+    <string name="action_status_info">LIVE</string>
+
+    <string name="status_battery">Battery</string>
+    <string name="status_storage">Storage</string>
+    <string name="status_network">Network</string>
+    <string name="status_torch">Flashlight</string>
+    <string name="status_media_vol">Media Volume</string>
+    <string name="status_ring_vol">Ring Volume</string>
+    <string name="status_on">ON</string>
+    <string name="status_off">OFF</string>
+</resources>

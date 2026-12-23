@@ -1,0 +1,6 @@
+{
+  "name": "Saathi AI",
+  "description": "Smart Hinglish, Hindi, and English voice & text mobile AI assistant that runs phone actions like alarms, timers, calls, SMS, WhatsApp, flashlight, volume, camera, apps, and settings.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
