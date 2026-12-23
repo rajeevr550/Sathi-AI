@@ -231,9 +231,53 @@ object FastCommandRouter {
             }
         }
 
-        // 9. Simple YouTube / Google search
-        if (text.startsWith("youtube par ") && text.endsWith(" search karo")) {
-            val query = text.removePrefix("youtube par ").removeSuffix(" search karo").trim()
+        // 9. Instant Music / Song Play & YouTube / Google search
+        if (text in setOf(
+                "gana bajao", "gaana bajao", "koi gana bajao", "koi gaana bajao",
+                "gana chalao", "gaana chalao", "song bajao", "song play karo",
+                "play song", "play a song", "play music", "music bajao", "music chalao",
+                "music play karo", "gane bajao", "gaane bajao", "play songs"
+            )
+        ) {
+            return FastMatchResult(
+                replyText = "YouTube par popular Hindi songs open kar raha hoon.",
+                actions = listOf(
+                    DeviceAction(
+                        type = ActionType.YOUTUBE_SEARCH,
+                        title = "Play Music on YouTube",
+                        subtitle = "Popular Hindi songs",
+                        params = mapOf("query" to "popular hindi songs")
+                    )
+                )
+            )
+        }
+        val playMusicPrefix = listOf("play ", "gana bajao ", "song play ").firstOrNull { text.startsWith(it) }
+        if (playMusicPrefix != null && (text.contains("youtube") || text.contains("song") || text.contains("gana") || text.contains("gaana") || text.contains("music"))) {
+            val cleaned = text.removePrefix(playMusicPrefix)
+                .replace("on youtube", "")
+                .replace("youtube par", "")
+                .trim()
+            if (cleaned.length >= 2) {
+                return FastMatchResult(
+                    replyText = "YouTube par \"$cleaned\" play kar raha hoon.",
+                    actions = listOf(
+                        DeviceAction(
+                            type = ActionType.YOUTUBE_SEARCH,
+                            title = "YouTube Play",
+                            subtitle = cleaned,
+                            params = mapOf("query" to cleaned)
+                        )
+                    )
+                )
+            }
+        }
+        if (text.startsWith("youtube par ")) {
+            val query = text.removePrefix("youtube par ")
+                .removeSuffix(" search karo")
+                .removeSuffix(" chalao")
+                .removeSuffix(" bajao")
+                .removeSuffix(" play karo")
+                .trim()
             if (query.isNotEmpty()) {
                 return FastMatchResult(
                     replyText = "YouTube par \"$query\" search kar raha hoon.",

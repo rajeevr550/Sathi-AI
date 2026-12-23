@@ -59,16 +59,18 @@ jobs:
           fi
           keytool -list -keystore debug.keystore -storepass android -alias androiddebugkey | grep -E "SHA1|fingerprint" || true
 
-      - name: Restore google-services.json if provided via secret
+      - name: Restore google-services.json (for Firebase AI)
         env:
           GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
         run: |
-          if [ ! -f app/google-services.json ] && [ -n "$GOOGLE_SERVICES_JSON" ]; then
+          if [ -n "$GOOGLE_SERVICES_JSON" ]; then
             printf '%s' "$GOOGLE_SERVICES_JSON" > app/google-services.json
-            echo "Wrote app/google-services.json from secret."
+            echo "Wrote app/google-services.json from GitHub secret GOOGLE_SERVICES_JSON."
           elif [ ! -f app/google-services.json ]; then
-            echo "::warning::app/google-services.json is missing in repo and GOOGLE_SERVICES_JSON secret is not set. Firebase AI features may not work in this build."
+            echo "::error::Missing app/google-services.json and GOOGLE_SERVICES_JSON secret. Without this file, Firebase AI will fail with 'Default FirebaseApp is not initialized'."
+            exit 1
           fi
+          python3 -c "import json; d=json.load(open('app/google-services.json')); pkgs=[c['client_info']['android_client_info']['package_name'] for c in d.get('client',[])]; assert 'com.aistudio.saathiai.kxmqrz' in pkgs, f'Package missing in google-services.json: {pkgs}'; print('Verified google-services.json for com.aistudio.saathiai.kxmqrz')"
 
       - name: Build Debug APK
         run: |

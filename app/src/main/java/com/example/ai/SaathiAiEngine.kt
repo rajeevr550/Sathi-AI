@@ -172,6 +172,17 @@ class SaathiAiEngine {
 
         val isVision = attachedImage != null
         val historySnapshot = history.toList()
+        val hasFirebase = try {
+            com.google.firebase.FirebaseApp.getInstance()
+            true
+        } catch (_: IllegalStateException) {
+            false
+        }
+        if (!hasFirebase) {
+            throw IllegalStateException(
+                "AI setup adhura hai — GitHub build me GOOGLE_SERVICES_JSON secret missing tha. Secret add karke latest APK install karein."
+            )
+        }
         val rawJson = runWithFallback(
             primary = if (isVision) strongModel else fastPrimaryModel,
             fallback = if (isVision) fastPrimaryModel else strongModel,
